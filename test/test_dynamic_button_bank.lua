@@ -585,7 +585,7 @@ end
 --- slot and its files until its picture changes. A tile with no picture yet, and a remote shown a
 --- look by address, shows the proxy's own icon, which is the driver's icon.
 do
-  -- A fresh button, as its own process gave it: Reset Driver, the bank's and the looks' files gone, no other buttons,
+  -- A fresh button: Reset Driver, the bank's and the looks' files gone, no other buttons,
   -- and the bank's modules loaded again.
   EC.Reset_Driver({ ["Are You Sure?"] = "Yes" })
   OnDriverDestroyed()
