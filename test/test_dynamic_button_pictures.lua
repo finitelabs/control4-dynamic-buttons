@@ -483,10 +483,21 @@ C4.SendDataToUI = function(self, command, params)
   end
   return wasSend(self, command, params)
 end
+-- The test's fetch answers at once, before the chain's last step is added, so the
+-- deferred also logs it as unhandled: the driver's own line is the one to find.
+local function logged(prefix)
+  for _, line in ipairs(errors) do
+    if line:find(prefix, 1, true) then
+      return line
+    end
+  end
+  return ""
+end
 fetch("http://camera.local/photo.jpg")
 C4.SendDataToUI = wasSend
-T.contains("sending a fetched picture: logged", errors[1] or "", "Sending a fetched picture to the Button tab failed")
-T.contains("with its error", errors[1] or "", "the tab's socket went away")
+local line = logged("Sending a fetched picture to the Button tab failed")
+T.contains("sending a fetched picture: logged", line, "Sending a fetched picture to the Button tab failed")
+T.contains("with its error", line, "the tab's socket went away")
 T.eq("and reported", reports[1] and reports[1].source, "Sending a fetched picture to the Button tab")
 errors, reports = {}, {}
 Pictures.addWeb = function()
@@ -494,8 +505,9 @@ Pictures.addWeb = function()
 end
 H.tab("_ADD_WEB_PICTURE", { request = "w9", url = "http://camera.local/photo.jpg", every = 300 })
 Pictures.addWeb = wasAddWeb
-T.contains("keeping a refreshing picture: logged", errors[1] or "", "Keeping a picture that refreshes failed")
-T.contains("with its error", errors[1] or "", "the storage is full")
+line = logged("Keeping a picture that refreshes failed")
+T.contains("keeping a refreshing picture: logged", line, "Keeping a picture that refreshes failed")
+T.contains("with its error", line, "the storage is full")
 T.eq("and reported", reports[1] and reports[1].source, "Keeping a picture that refreshes")
 logging.error, diagnostics.captureError = wasError, wasCapture
 H.tab("_GET_STATE")
