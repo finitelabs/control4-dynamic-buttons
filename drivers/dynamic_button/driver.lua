@@ -767,7 +767,7 @@ function OnDriverLateInit()
   -- A tab left open through a restart keeps its socket, so nothing else tells it. With none open this costs nothing.
   pushState()
   --#ifdef DRIVERCENTRAL
-  drivercentral:startGate(onLicense)
+  drivercentral:startGate(diagnostics:wrap(onLicense, "LicenseGate"))
   --#endif
   -- After the gate: it decides whether the values or the links may change the look.
   follow:start(lookControl() == "By Value")
