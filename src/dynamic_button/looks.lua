@@ -233,9 +233,15 @@ end
 --- @return string description
 function Looks.description(name, buttonName)
   local text = withoutButtonName(name, buttonName)
-  -- The Control4 app opened afresh draws no picture for a button whose text reads as a number.
-  if tonumber(text) then
-    return "#" .. text:match("^%s*(.-)%s*$")
+  -- The Control4 app opened afresh draws no picture for a button whose text reads as a number,
+  -- no-break spaces around it included. LuaJIT also reads "nan" and "inf" as numbers; the app doesn't.
+  local core, before = text, nil
+  while core ~= before do
+    before = core
+    core = core:match("^%s*(.-)%s*$"):gsub("^\194\160", ""):gsub("\194\160$", "")
+  end
+  if core:find("%d") and tonumber(core) then
+    return "#" .. core
   end
   return text
 end

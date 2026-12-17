@@ -437,6 +437,9 @@ T.eq("or a number with a sign or spaces", Looks.description(" -1 ", "Fan"), "#-1
 T.eq("or one left over from the button's name", Looks.description("Zone 2", "Zone"), "#2")
 T.eq("a name with a word in it is sent as it is", Looks.description("Input 1", "LG TV"), "Input 1")
 T.eq("as is one with a thousands comma", Looks.description("1,000", "Solar"), "1,000")
+T.eq("or a word LuaJIT reads as a number", Looks.description("Pool Infinity", "Pool"), "Infinity")
+T.eq("and its other spelling", Looks.description("Nan", "Call"), "Nan")
+T.eq("a number with a no-break space after it is caught", Looks.description("1\194\160", "TV"), "#1")
 
 T.section("Ordering looks")
 local c = looks:add(H.lookFields("Charging"))
