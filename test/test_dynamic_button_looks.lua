@@ -431,6 +431,12 @@ T.eq("the button's name is read without its spaces", Looks.description("Battery 
 T.eq("a button with no name sends the look's", Looks.description("Charged", ""), "Charged")
 T.eq("as does one whose name can't be read", Looks.description("Charged", nil), "Charged")
 T.eq("no look sends none", Looks.description("", "Battery"), "")
+T.eq("a look named as a number sends it after a #", Looks.description("1", "LG TV Input"), "#1")
+T.eq("as does a decimal", Looks.description("21.5", "Pool"), "#21.5")
+T.eq("or a number with a sign or spaces", Looks.description(" -1 ", "Fan"), "#-1")
+T.eq("or one left over from the button's name", Looks.description("Zone 2", "Zone"), "#2")
+T.eq("a name with a word in it is sent as it is", Looks.description("Input 1", "LG TV"), "Input 1")
+T.eq("as is one with a thousands comma", Looks.description("1,000", "Solar"), "1,000")
 
 T.section("Ordering looks")
 local c = looks:add(H.lookFields("Charging"))

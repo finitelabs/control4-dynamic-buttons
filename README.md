@@ -838,6 +838,9 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
   corrected.
 - Fixed the Settings tab showing old values after a setting changed elsewhere
   while one of its fields was selected.
+- Fixed a button whose look is named with only a number showing no picture when
+  the Control4 app opened, until the button was pressed. Remotes now show that
+  look's name after a #.
 - Fixed the Prerelease Update Channel installing an older release when a newer
   beta was out.
 - Fixed Update Drivers going back to an older release after Update Channel was
