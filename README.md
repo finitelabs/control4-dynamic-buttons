@@ -829,18 +829,18 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 - Removed
 -->
 
-## Unreleased
+## v20261217 - 2026-12-17
 
 ### Fixed
 
-- Fixed the Settings tab clearing a typed setting when the driver turned it
-  down. The typed value now stays, with the reason under it, so it can be
-  corrected.
-- Fixed the Settings tab showing old values after a setting changed elsewhere
-  while one of its fields was selected.
-- Fixed a button whose look is named with only a number showing no picture when
-  the Control4 app opened, until the button was pressed. Remotes now show that
-  look's name after a #.
+- Fixed the Button tab's Properties card clearing a typed setting when the
+  driver turned it down. The typed value now stays, with the reason under it, so
+  it can be corrected.
+- Fixed the Button tab's Properties card showing old values after a setting
+  changed elsewhere while one of its fields was selected.
+- Fixed a button showing no picture in the Control4 app on iPhone and iPad until
+  it was pressed, when its look is named with only a number. Remotes now show
+  that look's name after a #.
 - Fixed the Prerelease Update Channel installing an older release when a newer
   beta was out.
 - Fixed Update Drivers going back to an older release after Update Channel was
