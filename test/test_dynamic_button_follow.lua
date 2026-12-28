@@ -673,6 +673,14 @@ T.eq("its variable stops being watched", stops["200:7"], meterStops + 1)
 T.eq("the next true look shows", shown(), "High")
 T.truthy("and the state says why", stateLook(low).whenError:find("removed", 1, true))
 
+T.section("A followed device's driver updates")
+local levelListens = listens["100:1001"]
+OnSystemEvent(
+  '<c4soap async="1" name="OnVariableAdded" result="0"><param name="iddevice" type="ulong">100</param>'
+    .. '<param name="idvariable" type="ulong">1001</param></c4soap>'
+)
+T.eq("its variable is listened to again", listens["100:1001"], levelListens + 1)
+
 T.section("Reset Driver")
 local levelStops = stops["100:1001"] or 0
 EC.Reset_Driver({ ["Are You Sure?"] = "Yes" })
