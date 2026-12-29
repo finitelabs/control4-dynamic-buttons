@@ -829,6 +829,14 @@ Template for a new release entry (copy below the heading, fill in, uncomment):
 - Removed
 -->
 
+## Unreleased
+
+### Fixed
+
+- Fixed a button keeping an old look or badge after a driver its expressions
+  read from updated, until this driver was restarted. It now follows the new
+  values.
+
 ## v20261217 - 2026-12-17
 
 ### Fixed
